@@ -25,6 +25,7 @@ import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
@@ -102,18 +103,7 @@ public class Main extends Application {
         Scene scene = new Scene(root, 800, 600);
 
         // Handle player movement using WASD or the arrow keys.
-        scene.setOnKeyPressed(event -> {
-
-            if (event.getCode() == KeyCode.ESCAPE) {
-                controller.pauseGame();
-            }
-
-            if (controller.getGameState() != GameState.PLAYING) {
-                return;
-            }
-
-            game.movePlayer(directionFor(event.getCode()));
-        });
+        scene.setOnKeyPressed(event -> handleKeyPress(event, controller, game));
 
         stage.setTitle("Escape From Humanity");
         stage.setScene(scene);
@@ -124,15 +114,7 @@ public class Main extends Application {
 
         hudTick = new Timeline(new KeyFrame(Duration.millis(150), event -> {
 
-            // calculate current time
-            long currentTime = System.nanoTime();
-            float elapsedSeconds = (currentTime - previousTimerUpdate) / 1_000_000_000.0f;
-            previousTimerUpdate = currentTime;
-
-            // Advance the stopwatch only game state is PLAYING
-            if (controller.getGameState() == GameState.PLAYING) {
-                controller.getGameTimer().tick(elapsedSeconds);
-            }
+            updateGameTimer(controller);
 
             game.tickEnemies();
             game.tickPowerCores();
@@ -150,12 +132,49 @@ public class Main extends Application {
     }
 
     /**
+     * Handles keyboard input for player movement and game controls.
+     *
+     * @param event      the keyboard event
+     * @param controller the game controller
+     * @param game       the current game
+     */
+    void handleKeyPress(KeyEvent event, GameController controller, Game game) {
+
+        if (event.getCode() == KeyCode.ESCAPE) {
+            controller.pauseGame();
+        }
+
+        if (controller.getGameState() != GameState.PLAYING) {
+            return;
+        }
+
+        game.movePlayer(directionFor(event.getCode()));
+    }
+
+    /**
+ * Updates the game timer based on the current game state.
+ * The timer only advances while the game is PLAYING.
+ */
+void updateGameTimer(GameController controller) {
+    long currentTime = System.nanoTime();
+
+    float elapsedSeconds =
+            (currentTime - previousTimerUpdate) / 1_000_000_000.0f;
+
+    previousTimerUpdate = currentTime;
+
+    if (controller.getGameState() == GameState.PLAYING) {
+        controller.getGameTimer().tick(elapsedSeconds);
+    }
+}
+
+    /**
      * Maps a key code to a movement direction.
      *
      * @param code the pressed key
      * @return the direction, or null if the key is not a movement key
      */
-    private Direction directionFor(KeyCode code) {
+    Direction directionFor(KeyCode code) {
         switch (code) {
             case W:
             case UP:

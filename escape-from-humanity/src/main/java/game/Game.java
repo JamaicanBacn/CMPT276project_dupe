@@ -12,6 +12,7 @@ import game.ui.GameRenderer;
 import javafx.scene.canvas.Canvas;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -453,6 +454,15 @@ public class Game {
     }
 
     /**
+     * Returns the power cores currently on the board, including expired ones.
+     *
+     * @return a read-only view of the power-core list
+     */
+    public List<BonusReward> getBonusRewards() {
+        return Collections.unmodifiableList(bonusRewards);
+    }
+
+    /**
      * Returns the game controller.
      *
      * @return the game's controller
@@ -476,5 +486,13 @@ public class Game {
      */
     public int getScore() {
         return gameController.getScore();
+    }
+
+    public Position getPlayerPosition() {
+        return player.getPosition();
+    }
+
+    public void setPlayerPosition(Position position) {
+        player.setPosition(position);
     }
 }

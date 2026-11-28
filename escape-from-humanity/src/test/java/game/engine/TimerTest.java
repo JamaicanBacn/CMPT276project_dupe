@@ -5,6 +5,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.BeforeEach;
 
+/**
+ * Tests the stopwatch's initial state, start, stop, time accumulation,
+ * pause and resume behavior, and reset functionality.
+ *
+ * @author Sarah Zeng
+ */
 public class TimerTest {
     private Timer timer;
 

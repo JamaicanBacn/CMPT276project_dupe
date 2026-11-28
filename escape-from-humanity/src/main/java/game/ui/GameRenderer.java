@@ -146,4 +146,8 @@ public class GameRenderer implements Runnable {
     public void stop() {
         running = false;
     }
+
+    public boolean getRunning() {
+        return running;
+    }
 }
