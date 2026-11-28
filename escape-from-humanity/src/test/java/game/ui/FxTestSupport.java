@@ -1,5 +1,6 @@
 package game.ui;
 
+import game.JavaFxTestSupport;
 import javafx.application.Platform;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -14,25 +15,6 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 /** Provides the JavaFX setup needed by the UI tests. */
 abstract class FxTestSupport {
-    private static boolean started;
-
-    /** Starts the JavaFX toolkit once for both test classes. */
-    private static synchronized void startJavaFx() throws Exception {
-        if (!started) {
-            FutureTask<Void> setup = new FutureTask<>(() -> {
-                Platform.setImplicitExit(false);
-                return null;
-            });
-            try {
-                Platform.startup(setup);
-            } catch (IllegalStateException e) {
-                Platform.runLater(setup);
-            }
-            setup.get(20, TimeUnit.SECONDS);
-            started = true;
-        }
-    }
-
     /**
      * Runs the assertions on the JavaFX application thread and propagates failures.
      *
@@ -40,7 +22,7 @@ abstract class FxTestSupport {
      * @throws Throwable if toolkit startup or test execution fails
      */
     protected static void runFx(Runnable test) throws Throwable {
-        startJavaFx();
+        JavaFxTestSupport.init();
         FutureTask<Void> task = new FutureTask<>(test, null);
         Platform.runLater(task);
         try {

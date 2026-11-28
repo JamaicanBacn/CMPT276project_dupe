@@ -57,8 +57,8 @@ public class MainMovementTest {
                 game.setWorld(world);
 
                 controller = game.getGameController();
-
-                game.restart(canvas);
+                // Key handling needs a playing state, with synchronous movement on the map.
+                controller.startGame();
 
             } finally {
                 ready.countDown();

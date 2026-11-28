@@ -20,21 +20,15 @@ public final class JavaFxTestSupport {
     private JavaFxTestSupport() {
     }
 
-    /**
-     * Starts the JavaFX toolkit if it is not already running. Safe to call
-     * from every test class, any number of times.
-     */
+    /** Starts the shared JavaFX toolkit and keeps it alive between test windows. */
     public static synchronized void init() {
         if (started) {
             return;
         }
 
         CountDownLatch ready = new CountDownLatch(1);
-        try {
-            Platform.startup(ready::countDown);
-        } catch (IllegalStateException alreadyRunning) {
-            ready.countDown();
-        }
+        Platform.setImplicitExit(false);
+        Platform.startup(ready::countDown);
 
         try {
             if (!ready.await(10, TimeUnit.SECONDS)) {

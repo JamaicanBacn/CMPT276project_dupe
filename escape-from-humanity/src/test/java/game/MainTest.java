@@ -41,14 +41,16 @@ class MainTest {
                 Main main = new Main();
                 Stage stage = new Stage();
 
-                main.start(stage);
+                try {
+                    main.start(stage);
 
-                assertTrue(stage.isShowing());
-                assertNotNull(stage.getScene());
-                assertEquals("Escape From Humanity", stage.getTitle());
-
-                stage.close();
-
+                    assertTrue(stage.isShowing());
+                    assertNotNull(stage.getScene());
+                    assertEquals("Escape From Humanity", stage.getTitle());
+                } finally {
+                    main.stop();
+                    stage.close();
+                }
             } catch (Throwable e) {
                 error.set(e);
             } finally {
