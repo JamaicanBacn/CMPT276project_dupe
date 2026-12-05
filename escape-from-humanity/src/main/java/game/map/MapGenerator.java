@@ -1,9 +1,9 @@
-
 package game.map;
+
+import game.ui.Sprites;
 
 import java.util.ArrayList;
 import java.util.List;
-import game.ui.Sprites;
 
 /**
  * Generates the fixed game map for Escape From Humanity.
@@ -16,16 +16,6 @@ import game.ui.Sprites;
  * @author Bhuvanesh Hari Kosaraju
  */
 public class MapGenerator {
-
-    /**
-     * Number of rows in the game map.
-     */
-    private static final int ROWS = 15;
-
-    /**
-     * Number of columns in the game map.
-     */
-    private static final int COLS = 20;
 
     /**
      * Fixed layout of the game map.
@@ -60,6 +50,9 @@ public class MapGenerator {
             "#############E######"
     };
 
+    private static final int ROWS = MAP.length;
+    private static final int COLS = MAP[0].length();
+
     /**
      * Generates the game world using the predefined map layout.
      *
@@ -71,95 +64,45 @@ public class MapGenerator {
      * @return a GameWorld containing the generated map and spawn positions
      */
     public static GameWorld generate() {
-
-        // Create the grid that will store every map structure.
         MapStructure[][] grid = new MapStructure[ROWS][COLS];
-
-        // Store the player's starting position and the exit position.
         Position start = null;
         Position exit = null;
-
-        // Store locations where rewards and enemies will be created.
         List<Position> blueprintSpawns = new ArrayList<>();
         List<Position> virusSpawns = new ArrayList<>();
         List<Position> humanSpawns = new ArrayList<>();
 
-        // Go through every row and column in the predefined map.
         for (int row = 0; row < ROWS; row++) {
             for (int col = 0; col < COLS; col++) {
-
-                // Create a Position for the current grid location.
                 Position position = new Position(row, col);
-
-                // Read the character representing this location.
                 char tile = MAP[row].charAt(col);
+                grid[row][col] = createStructure(tile, position);
 
-                // Create the appropriate structure based on the map character.
                 switch (tile) {
-
-                    case '#':
-                        // Identify whether this wall is part of the outer boundary.
-                        boolean boundary = row == 0 || row == ROWS - 1
-                                || col == 0 || col == COLS - 1;
-
-                        grid[row][col] = new Wall(position, boundary, Sprites.WALL_STRAIGHT_A);
-                        break;
-
-                    case 'B':
-                        // Create a blocking server rack.
-                        grid[row][col] = new Barrier(position, Sprites.RACK_DAMAGED);
-                        break;
-
-                    case 'S':
-                        // Create the player's starting cell.
-                        grid[row][col] = new Cell(position, CellType.START, Sprites.FLOOR_PLAIN);
-                        start = position;
-                        break;
-
-                    case 'E':
-                        // Create the exit cell.
-                        grid[row][col] = new Cell(position, CellType.EXIT, Sprites.FLOOR_PLAIN);
-                        exit = position;
-                        break;
-
-                    case 'R':
-                        // Create a floor cell and record the blueprint spawn location.
-                        grid[row][col] = new Cell(position, CellType.FLOOR, Sprites.FLOOR_PLAIN);
-                        blueprintSpawns.add(position);
-                        break;
-
-                    case 'V':
-                        // Create a floor cell and record the virus spawn location.
-                        grid[row][col] = new Cell(position, CellType.FLOOR, Sprites.FLOOR_PLAIN);
-                        virusSpawns.add(position);
-                        break;
-
-                    case 'H':
-                        // Create a floor cell and record the human spawn location.
-                        grid[row][col] = new Cell(position, CellType.FLOOR, Sprites.FLOOR_PLAIN);
-                        humanSpawns.add(position);
-                        break;
-
-                    case '.':
-                        // Create a regular walkable floor cell.
-                        grid[row][col] = new Cell(position, CellType.FLOOR, Sprites.FLOOR_PLAIN);
-                        break;
-
-                    default:
-                        // Reject any character that is not part of the map notation.
-                        throw new IllegalArgumentException(
-                                "Unknown map character: " + tile);
+                    case 'S' -> start = position;
+                    case 'E' -> exit = position;
+                    case 'R' -> blueprintSpawns.add(position);
+                    case 'V' -> virusSpawns.add(position);
+                    case 'H' -> humanSpawns.add(position);
                 }
             }
         }
 
-        // Create the GameWorld, which also links neighbouring cells.
-        return new GameWorld(
-                grid,
-                start,
-                exit,
-                blueprintSpawns,
-                virusSpawns,
-                humanSpawns);
+        return new GameWorld(grid, start, exit, blueprintSpawns, virusSpawns, humanSpawns);
+    }
+
+    private static MapStructure createStructure(char tile, Position position) {
+        return switch (tile) {
+            case '#' -> new Wall(position, isBoundary(position), Sprites.WALL_STRAIGHT_A);
+            case 'B' -> new Barrier(position, Sprites.RACK_DAMAGED);
+            case 'S' -> new Cell(position, CellType.START, Sprites.FLOOR_PLAIN);
+            case 'E' -> new Cell(position, CellType.EXIT, Sprites.FLOOR_PLAIN);
+            case '.', 'R', 'V', 'H' -> new Cell(position, CellType.FLOOR, Sprites.FLOOR_PLAIN);
+            default -> throw new IllegalArgumentException("Unknown map character: " + tile);
+        };
+    }
+
+    private static boolean isBoundary(Position position) {
+        return position.row() == 0 || position.row() == ROWS - 1
+                || position.col() == 0 || position.col() == COLS - 1;
     }
 }
