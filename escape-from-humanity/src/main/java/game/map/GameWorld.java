@@ -54,15 +54,14 @@ public class GameWorld {
 
     /** Gives every cell references to the structures around it. */
     private void linkNeighbours() {
-        for (int r = 0; r < getRows(); r++) {
-            for (int c = 0; c < getCols(); c++) {
-                if (grid[r][c] instanceof Cell) {
-                    Cell cell = (Cell) grid[r][c];
+        for (int row = 0; row < getRows(); row++) {
+            for (int col = 0; col < getCols(); col++) {
+                if (grid[row][col] instanceof Cell cell) {
                     cell.setNeighbours(
-                            getStructureAt(new Position(r - 1, c)),
-                            getStructureAt(new Position(r, c + 1)),
-                            getStructureAt(new Position(r + 1, c)),
-                            getStructureAt(new Position(r, c - 1)));
+                            getStructureAt(Direction.NORTH.stepFrom(row, col)),
+                            getStructureAt(Direction.EAST.stepFrom(row, col)),
+                            getStructureAt(Direction.SOUTH.stepFrom(row, col)),
+                            getStructureAt(Direction.WEST.stepFrom(row, col)));
                 }
             }
         }
@@ -130,18 +129,7 @@ public class GameWorld {
      * @return the neighbouring position (it may be outside the board)
      */
     public Position step(Position p, Direction direction) {
-        switch (direction) {
-            case NORTH:
-                return new Position(p.row() - 1, p.col());
-            case SOUTH:
-                return new Position(p.row() + 1, p.col());
-            case EAST:
-                return new Position(p.row(), p.col() + 1);
-            case WEST:
-                return new Position(p.row(), p.col() - 1);
-            default:
-                return p;
-        }
+        return direction.stepFrom(p.row(), p.col());
     }
 
     /**
