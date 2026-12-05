@@ -23,11 +23,11 @@ public class Cell extends MapStructure {
      *
      * @param position grid location
      * @param type     floor, start or exit
+     * @param sprite   the cell's sprite
      */
     public Cell(Position position, CellType type, Sprites sprite) {
-        super(position);
+        super(position, sprite);
         this.type = type;
-        this.image = sprite.getImage();
     }
 
     /**

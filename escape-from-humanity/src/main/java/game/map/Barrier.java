@@ -19,9 +19,8 @@ public class Barrier extends MapStructure {
      */
 
 
-    public Barrier(Position position , Sprites sprite) {
-        super(position);
-        this.image = sprite.getImage();
+    public Barrier(Position position, Sprites sprite) {
+        super(position, sprite);
     }
 
     /**

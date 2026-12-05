@@ -1,6 +1,7 @@
 package game.map;
 
 import game.entity.Entity;
+import game.ui.Sprites;
 
 /**
  * Base class for everything that makes up the static layout of the board
@@ -15,7 +16,17 @@ public abstract class MapStructure extends Entity {
      */
     protected MapStructure(Position position) {
         super(position);
-        image = null;
+    }
+
+    /**
+     * Creates a structure with its map sprite.
+     *
+     * @param position grid location
+     * @param sprite the sprite representing the structure
+     */
+    protected MapStructure(Position position, Sprites sprite) {
+        this(position);
+        image = sprite.getImage();
     }
 
     /**

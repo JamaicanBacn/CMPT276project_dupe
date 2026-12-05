@@ -21,10 +21,9 @@ public class Wall extends MapStructure {
      * @param sprite The sprite representing the wall's appearance
      */
 
-    public Wall(Position position, boolean boundary , Sprites sprite) {
-        super(position);
+    public Wall(Position position, boolean boundary, Sprites sprite) {
+        super(position, sprite);
         this.boundary = boundary;
-        this.image = sprite.getImage();
     }
 
     /**
