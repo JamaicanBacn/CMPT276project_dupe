@@ -23,6 +23,7 @@ class GameTest {
 
     @BeforeEach
     void setUp() {
+        JavaFxTestSupport.init();
         player = new Player(new Position(5, 5));
         game = new Game(player, new Canvas());
     }

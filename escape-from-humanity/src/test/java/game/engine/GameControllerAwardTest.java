@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import game.JavaFxTestSupport;
 import game.entity.Reward;
 import game.entity.BonusReward;
 import game.entity.Player;
@@ -29,6 +30,7 @@ class GameControllerAwardTest {
      */
     @BeforeEach
     void setUp() {
+        JavaFxTestSupport.init();
         controller = new GameController();
     }
 

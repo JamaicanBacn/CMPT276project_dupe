@@ -8,6 +8,7 @@ import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import game.JavaFxTestSupport;
 import game.entity.*;
 import game.map.Position;
 
@@ -25,6 +26,7 @@ class GameControllerResolveTest {
 
     @BeforeEach
     void setUp() {
+        JavaFxTestSupport.init();
         controller = new GameController();
         player = new Player(new Position(0, 0));
         controller.startGame();

@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import game.JavaFxTestSupport;
 import game.entity.StaticEnemy;
 import game.entity.EnemyType;
 import game.entity.MovingEnemy;
@@ -27,6 +28,7 @@ class GameControllerEnemyTest {
      */
     @BeforeEach
     void setUp() {
+        JavaFxTestSupport.init();
         controller = new GameController();
         controller.startGame();
     }

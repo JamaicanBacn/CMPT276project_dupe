@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import game.JavaFxTestSupport;
 import game.entity.Reward;
 import game.map.Position;
 
@@ -74,6 +75,7 @@ public class GameControllerTest {
      */
     @Test
     void testEndGame() {
+        JavaFxTestSupport.init();
         controller.startGame();
 
         Reward reward = new Reward(new Position(0, 0), 5);
