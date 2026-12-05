@@ -57,6 +57,12 @@
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
+                        <configuration>
+                            <!-- The report covers game classes, so skip instrumenting JavaFX and other dependencies. -->
+                            <includes>
+                                <include>game.*</include>
+                            </includes>
+                        </configuration>
                     </execution>
                     <execution>
                         <id>report</id>
