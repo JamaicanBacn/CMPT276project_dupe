@@ -212,8 +212,8 @@ public class GameController {
             return;
         }
 
-        checkRewards(position, rewards);
-        checkBonusRewards(position, bonusRewards);
+        collectRewardsAt(position, rewards);
+        collectRewardsAt(position, bonusRewards);
         checkViruses(position, viruses);
         checkEnemies(position, enemies);
 
@@ -225,37 +225,17 @@ public class GameController {
     }
 
     /**
-     * Collects every active blueprint on the player's cell.
+     * Collects every active reward on the player's cell.
      *
      * @param position the player's cell
-     * @param rewards  blueprints to check
+     * @param rewards  blueprints or power cores to check
      */
-    private void checkRewards(Position position, List<Reward> rewards) {
+    private void collectRewardsAt(Position position, List<? extends Reward> rewards) {
         if (rewards == null) {
             return;
         }
 
         for (Reward reward : rewards) {
-            if (reward != null && reward.isActive()
-                    && position.equals(reward.getPosition())) {
-                handleReward(reward);
-            }
-        }
-    }
-
-    /**
-     * Collects every active power core on the player's cell.
-     *
-     * @param position     the player's cell
-     * @param bonusRewards power cores to check
-     */
-    private void checkBonusRewards(Position position,
-            List<BonusReward> bonusRewards) {
-        if (bonusRewards == null) {
-            return;
-        }
-
-        for (BonusReward reward : bonusRewards) {
             if (reward != null && reward.isActive()
                     && position.equals(reward.getPosition())) {
                 handleReward(reward);
