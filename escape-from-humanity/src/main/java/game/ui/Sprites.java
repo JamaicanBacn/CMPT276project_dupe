@@ -1,5 +1,7 @@
 package game.ui;
 
+import javafx.scene.image.Image;
+
 public enum Sprites {
     WALL_STRAIGHT_A("/images/wall_straight_a.png"),
     WALL_STRAIGHT_B("/images/wall_straight_b.png"),
@@ -27,6 +29,7 @@ public enum Sprites {
     ENEMY("/images/enemy.png");
 
     private final String path;
+    private Image image;
 
     Sprites(String path) {
         this.path = path;
@@ -34,5 +37,17 @@ public enum Sprites {
 
     public String getPath() {
         return path;
+    }
+
+    /**
+     * Loads this sprite once and shares the image across entities and maps.
+     *
+     * @return the image for this sprite
+     */
+    public synchronized Image getImage() {
+        if (image == null) {
+            image = new Image(path);
+        }
+        return image;
     }
 }

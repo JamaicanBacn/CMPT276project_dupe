@@ -89,7 +89,7 @@ public abstract class Entity {
      * @param sprite the sprite to display
      */
     public void setSprite(Sprites sprite) {
-        this.image = new Image(sprite.getPath());
+        this.image = sprite.getImage();
     }
 
 }

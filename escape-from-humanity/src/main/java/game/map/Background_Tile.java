@@ -1,7 +1,6 @@
 package game.map;
 
 import game.ui.Sprites;
-import javafx.scene.image.Image;
 
 public class Background_Tile extends MapStructure {
 
@@ -13,7 +12,7 @@ public class Background_Tile extends MapStructure {
 
     public Background_Tile(Position position , Sprites sprite) {
         super(position);
-        this.image = new Image(sprite.getPath());
+        this.image = sprite.getImage();
     }
 
 

@@ -2,7 +2,6 @@ package game.entity;
 
 import game.map.Position;
 import game.ui.Sprites;
-import javafx.scene.image.Image;
 import game.map.GameWorld;
 import game.map.Direction;
 
@@ -21,7 +20,7 @@ public class Player extends Entity {
      */
     public Player(Position position) {
         super(position);
-        this.image = new Image(Sprites.PLAYER.getPath());
+        this.image = Sprites.PLAYER.getImage();
     }
 
     /**

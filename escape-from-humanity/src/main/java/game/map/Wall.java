@@ -1,6 +1,5 @@
 package game.map;
 
-import javafx.scene.image.Image;
 import game.ui.Sprites;
 
 /**
@@ -25,7 +24,7 @@ public class Wall extends MapStructure {
     public Wall(Position position, boolean boundary , Sprites sprite) {
         super(position);
         this.boundary = boundary;
-        this.image = new Image(sprite.getPath());
+        this.image = sprite.getImage();
     }
 
     /**

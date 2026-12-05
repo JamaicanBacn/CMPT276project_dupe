@@ -4,7 +4,6 @@ import game.map.Position;
 import game.map.MapStructure;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.paint.Color;
-import javafx.scene.image.Image;
 import game.ui.Sprites;
 
 /**
@@ -30,7 +29,7 @@ public class BonusReward extends Reward {
     public BonusReward(Position position, int value, int lifespanTicks) {
         super(position, value);
         this.ticksLeft = lifespanTicks;
-        this.image = new Image(Sprites.POWER_CORE.getPath());
+        this.image = Sprites.POWER_CORE.getImage();
     }
 
     /**

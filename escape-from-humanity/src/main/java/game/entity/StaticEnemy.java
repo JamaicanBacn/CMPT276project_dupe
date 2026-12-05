@@ -2,7 +2,6 @@ package game.entity;
 
 import game.map.Position;
 import game.ui.Sprites;
-import javafx.scene.image.Image;
 
 /**
  * A static punishment, the Virus, hidden on the board. Stepping on it
@@ -24,7 +23,7 @@ public class StaticEnemy extends Entity implements isInteractable {
     public StaticEnemy(Position position, int deductPoint) {
         super(position);
         this.deductPoint = deductPoint;
-        this.image = new Image(Sprites.VIRUS.getPath());
+        this.image = Sprites.VIRUS.getImage();
     }
 
     /**

@@ -1,6 +1,5 @@
 package game.map;
 
-import javafx.scene.image.Image;
 import game.ui.Sprites;
 
 /**
@@ -28,7 +27,7 @@ public class Cell extends MapStructure {
     public Cell(Position position, CellType type, Sprites sprite) {
         super(position);
         this.type = type;
-        this.image = new Image(sprite.getPath());
+        this.image = sprite.getImage();
     }
 
     /**

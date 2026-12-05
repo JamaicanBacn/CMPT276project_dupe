@@ -9,7 +9,6 @@ import game.ui.Sprites;
 import java.util.Random;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 
 /**
@@ -164,7 +163,7 @@ public class MovingEnemy extends Entity {
         double y = position.row() * tileSize;
 
         if (image == null) {
-            image = new Image(Sprites.ENEMY.getPath());
+            image = Sprites.ENEMY.getImage();
         }
 
         if (image != null) {

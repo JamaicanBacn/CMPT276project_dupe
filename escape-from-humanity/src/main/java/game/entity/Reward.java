@@ -2,7 +2,6 @@ package game.entity;
 
 import game.map.Position;
 import game.ui.Sprites;
-import javafx.scene.image.Image;
 
 /**
  * A regular reward, the Blueprint, that awards upgrade points when
@@ -28,7 +27,7 @@ public class Reward extends Entity implements isInteractable {
         super(position);
         this.value = value;
         this.collected = false;
-        this.image = new Image(Sprites.BLUEPRINT.getPath());
+        this.image = Sprites.BLUEPRINT.getImage();
     }
 
     /**
